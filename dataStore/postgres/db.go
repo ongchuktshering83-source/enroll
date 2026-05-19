@@ -2,23 +2,30 @@ package postgres
 
 import (
     "database/sql"
+    "os"
     _ "github.com/lib/pq"
 )
 
 var Db *sql.DB
 
 func init() {
+    // Get database URL from environment variable
+    databaseURL := os.Getenv("DATABASE_URL")
+    if databaseURL == "" {
+        // Local development fallback
+        databaseURL = "host=db port=5432 user=postgres password=postgres dbname=my_db sslmode=disable"
+    }
+    
     var err error
-    // host = "db" because that's the service name in docker-compose
-    connStr := "host=db port=5432 user=postgres password=postgres dbname=my_db sslmode=disable"
-    Db, err = sql.Open("postgres", connStr)
+    Db, err = sql.Open("postgres", databaseURL)
     if err != nil {
         panic(err)
     }
-    // Verify connection
+    
     err = Db.Ping()
     if err != nil {
         panic(err)
     }
+    
     println("Database successfully connected")
 }
