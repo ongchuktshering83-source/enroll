@@ -48,7 +48,7 @@ function signup() {
     .then(data => {
         console.log("Signup success:", data);
         alert("Account created successfully! Please login.");
-        window.location.href = "login.html";
+        window.location.href = "index.html";
     })
     .catch(error => {
         console.error("Error:", error);
